@@ -1,0 +1,30 @@
+name: Testi
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        node: ['22', '24']
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Automatizētie testi
+        run: npm test
+      - name: Servera starta pārbaude
+        shell: bash
+        run: |
+          node scripts/setup.js --generate > /dev/null
+          PORT=3999 node --disable-warning=ExperimentalWarning src/index.js &
+          for i in $(seq 1 20); do curl -sf http://127.0.0.1:3999/api/health && break; sleep 0.5; done
+          curl -sf http://127.0.0.1:3999/api/health
+          curl -sf http://127.0.0.1:3999/ | grep -q "KIB1"
+          curl -sf http://127.0.0.1:3999/admin | grep -q "Pedagoga panelis"

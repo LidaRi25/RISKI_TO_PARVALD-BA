@@ -1,0 +1,21 @@
+.admin-tabs { display: flex; gap: .25rem; flex-wrap: wrap; padding: 0 1rem; border-bottom: 1px solid var(--line); background: var(--bg2); }
+.admin-tabs button { background: transparent; border: 0; border-bottom: 2px solid transparent; border-radius: 0; min-height: 44px; color: var(--muted); font-weight: 600; }
+.admin-tabs button[aria-selected=true] { color: var(--text); border-bottom-color: var(--accent); }
+.admin-main { padding: 1.25rem clamp(.75rem, 2.5vw, 2rem) 4rem; max-width: 1500px; margin: 0 auto; }
+.pct { font-family: var(--mono); }
+.pct.lo { color: var(--bad); } .pct.mid { color: var(--warn); } .pct.hi { color: var(--accent); }
+.linkish { background: none; border: 0; padding: 0; min-height: 0; color: var(--blue); font-weight: 500; text-align: left; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+.dist-row { margin-bottom: .9rem; }
+.dist-row h5 { margin: 0 0 .3rem; font-size: .9rem; }
+.dist-item { display: grid; grid-template-columns: 1fr 120px 70px; gap: .5rem; align-items: center; font-size: .88rem; margin-bottom: .2rem; }
+.dist-item .bar > i.bad { background: var(--bad); }
+.grade-scale td input { width: 90px; min-height: 36px; }
+.manual-box { border: 1px solid var(--warn); border-radius: 10px; padding: .8rem; margin-top: .75rem; background: var(--warn-soft); }
+.manual-box.done { border-color: rgba(57,217,169,.5); background: var(--accent-soft); }
+.manual-box .ans { white-space: pre-wrap; background: var(--bg2); border: 1px solid var(--line); border-radius: 8px; padding: .6rem; margin: .4rem 0 .6rem; }
+.manual-grid { display: grid; grid-template-columns: 140px 1fr auto; gap: .5rem; align-items: end; }
+.hist summary { cursor: pointer; color: var(--muted); font-size: .85rem; }
+.pager-head { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; justify-content: space-between; margin-bottom: 1rem; }
+.close-x { position: sticky; top: 0; float: right; }
+@media (max-width: 700px) { .manual-grid { grid-template-columns: 1fr; } .dist-item { grid-template-columns: 1fr 70px; } .dist-item .bar { grid-column: 1 / -1; } }
+@media print { .admin-tabs { display: none; } .close-x { display: none; } }

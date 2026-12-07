@@ -1,0 +1,17 @@
+{
+  "name": "kib2-riski-parbaude",
+  "version": "1.0.0",
+  "description": "KIB2 — Riski un to pārvaldība: ISO/IEC 27001, NIST CSF 2.0, OWASP Top 10:2025, riska vērtēšana 3×3 (Kiberdrošības tehniķis)",
+  "private": true,
+  "license": "UNLICENSED",
+  "main": "src/index.js",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning src/index.js",
+    "setup": "node scripts/setup.js",
+    "test": "node --disable-warning=ExperimentalWarning --test --test-concurrency=1 \"test/*.test.js\"",
+    "codespace": "node scripts/codespace.js"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "KIB2 — Riski un to pārvaldība",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:1-22-bookworm",
+  "forwardPorts": [3000],
+  "portsAttributes": {
+    "3000": { "label": "KIB2 pārbaudes darbs", "onAutoForward": "notify" }
+  },
+  "postAttachCommand": "echo 'Lai palaistu pārbaudes darbu, raksti:  npm run codespace'"
+}
