@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Drošības ietvari un riski</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#EEF2F5;--paper:#FFFFFF;--ink:#1C2733;--muted:#5A6878;--line:#D3DBE3;--soft:#E4EAF0;
+--c:#2F5BD3;--i:#0F8A7A;--a:#C98712;--ok:#1E8A4C;--bad:#C0392B;--r1:#3E9B5C;--r2:#D9A21B;--r3:#C9432F}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111820;--paper:#1A232E;--ink:#E6ECF2;--muted:#9AA8B8;--line:#2E3A48;--soft:#222D3A;--c:#7FA0F5;--i:#34BFAB;--a:#E9AE45;--ok:#4CC27F;--bad:#EE6B5C}}
+:root[data-theme="dark"]{--bg:#111820;--paper:#1A232E;--ink:#E6ECF2;--muted:#9AA8B8;--line:#2E3A48;--soft:#222D3A;--c:#7FA0F5;--i:#34BFAB;--a:#E9AE45;--ok:#4CC27F;--bad:#EE6B5C}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif}
+main{max-width:820px;margin:0 auto;padding:20px 16px 90px}
+h1,h2,h3{font-family:"Bricolage Grotesque",Manrope,sans-serif;line-height:1.15;margin:0}
+h1{font-size:clamp(26px,6vw,38px);font-weight:800}
+h2{font-size:24px;margin-bottom:6px}
+h3{font-size:18px}
+p{margin:0 0 12px}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+.mark{display:flex;gap:6px;margin-bottom:14px}
+.mark span{height:40px;padding:0 12px;border-radius:10px;display:grid;place-items:center;color:#fff;font:800 15px "Bricolage Grotesque",sans-serif}
+.mark span:nth-child(1){background:var(--c)}.mark span:nth-child(2){background:var(--i)}.mark span:nth-child(3){background:var(--a)}.mark span:nth-child(4){background:var(--r3)}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px}
+.btn{background:var(--ink);color:var(--bg);border:0;border-radius:10px;padding:11px 18px;font:700 15px Manrope,sans-serif;cursor:pointer}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.danger{background:transparent;color:var(--bad);border:1px solid var(--line);padding:8px 12px}
+button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+input[type=text],input[type=password],input[type=number],textarea,select{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg);color:var(--ink);font:15px/1.5 Manrope,sans-serif}
+label.f{display:block;font-weight:600;font-size:14px;margin:12px 0 6px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.err{color:var(--bad);font-size:14px;margin-top:10px;min-height:1em}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--soft);color:var(--muted)}
+.tag.ok{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}
+.tag.bad{background:color-mix(in srgb,var(--bad) 16%,transparent);color:var(--bad)}
+.tag.warn{background:color-mix(in srgb,var(--a) 20%,transparent);color:var(--a)}
+.hidden{display:none!important}
+
+.login{max-width:440px;margin:6vh auto 0}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px;margin-bottom:10px;border-bottom:1px solid var(--line)}
+.bar .row{margin:0;justify-content:space-between}
+.timer{font:800 22px "Bricolage Grotesque",sans-serif;font-variant-numeric:tabular-nums}
+.timer.warn{color:var(--bad)}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:none}
+.tab{flex:0 0 auto;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:10px;padding:6px 10px;font:600 13px Manrope,sans-serif;cursor:pointer;white-space:nowrap}
+.tab[aria-current="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tab .d{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--line);margin-right:6px;vertical-align:1px}
+.tab .d.part{background:var(--a)}.tab .d.full{background:var(--ok)}
+.q{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+.qh{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:8px}
+.qh p{font-weight:700;margin:0}
+.ctx{background:var(--soft);border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:15px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:6px 0;cursor:pointer}
+.opt input{margin-top:5px;accent-color:var(--c);flex:0 0 auto}
+.mrow{display:grid;grid-template-columns:1fr minmax(180px,42%);gap:10px;align-items:center;padding:8px 0;border-top:1px dashed var(--line)}
+.mrow:first-of-type{border-top:0}
+@media (max-width:560px){.mrow{grid-template-columns:1fr}}
+.mx{display:grid;grid-template-columns:auto 1fr;gap:6px;max-width:420px}
+.mx .yl{writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;font-size:12px;font-weight:700;color:var(--muted)}
+.grid{display:grid;grid-template-columns:70px repeat(3,1fr);gap:4px}
+.grid .h{font-size:12px;color:var(--muted);display:grid;place-items:center;text-align:center;line-height:1.2}
+.cell{aspect-ratio:1.3;border:2px solid transparent;border-radius:8px;font:800 18px "Bricolage Grotesque",sans-serif;color:#fff;cursor:pointer;opacity:.55}
+.cell.l1{background:var(--r1)}.cell.l2{background:var(--r2)}.cell.l3{background:var(--r3)}
+.cell[aria-pressed="true"]{opacity:1;border-color:var(--ink);box-shadow:0 0 0 2px var(--paper) inset}
+.xl{font-size:12px;font-weight:700;color:var(--muted);text-align:center;grid-column:2}
+textarea{min-height:130px}
+.cnt{font-size:12px;color:var(--muted);text-align:right;margin-top:4px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:6px}
+.code{font:13px/1.4 ui-monospace,Menlo,Consolas,monospace;word-break:break-all;min-height:140px}
+.big{font:800 44px "Bricolage Grotesque",sans-serif}
+.secs{display:grid;gap:6px;margin-top:10px;font-size:14px}
+.secs div{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:4px 0}
+.save{font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+const PASSWORD = "KIB2";   /* stundas parole, vari nomainīt */
+const D = {"sections": [{"id": 1, "title": "Jēdzieni", "sub": "Definīciju atšķiršana", "min": 6}, {"id": 2, "title": "ISO/IEC 27001", "sub": "Standarts un tā struktūra", "min": 6}, {"id": 3, "title": "NIST CSF 2.0", "sub": "Sešas funkcijas praksē", "min": 6}, {"id": 4, "title": "OWASP Top 10:2025", "sub": "Situāciju analīze", "min": 8}, {"id": 5, "title": "Riska vērtēšana 3×3", "sub": "Piecas situācijas: varbūtība × ietekme", "min": 22}, {"id": 6, "title": "Skaidrošana", "sub": "Pamato savu izpratni", "min": 12}], "items": [{"id": "J1", "s": 1, "t": "match", "label": "Jēdzienu definīcijas", "q": "Katrai definīcijai izvēlies atbilstošo jēdzienu.", "choices": ["Aktīvs", "Draudi", "Ievainojamība", "Risks", "Kontrole (drošības pasākums)", "Incidents", "ISMS", "Riska apetīte"], "rows": [["Jebkas, kam organizācijai ir vērtība: dati, iekārtas, cilvēki, reputācija", 0], ["Potenciāls nevēlama notikuma cēlonis, kas var nodarīt kaitējumu", 1], ["Vājums, ko draudi var izmantot", 2], ["Varbūtības un ietekmes kombinācija, kas raksturo iespējamo kaitējumu", 3], ["Pasākums, kas samazina risku", 4], ["Notikums, kas faktiski ir apdraudējis informācijas drošību", 5], ["Pārvaldības sistēma informācijas drošības nodrošināšanai organizācijā", 6], ["Riska līmenis, ko organizācija ir gatava pieņemt", 7]], "fb": "Draudi ir cēlonis, ievainojamība ir vājums, bet risks rodas, kad draudi var izmantot ievainojamību.", "p": 1, "max": 8}, {"id": "J2", "s": 1, "t": "single", "label": "Neatjaunināts serveris", "q": "Serverim divus gadus nav uzstādīti drošības atjauninājumi. Kas tas ir?", "o": ["Draudi", "Ievainojamība", "Incidents", "Risks"], "a": 1, "fb": "Neatjaunināta programmatūra ir vājums jeb ievainojamība.", "p": 1, "max": 1}, {"id": "J3", "s": 1, "t": "single", "label": "Hakeru grupējums", "q": "Izspiedējvīrusu grupējums, kas skenē internetu, meklējot neaizsargātas sistēmas. Kas tas ir?", "o": ["Ievainojamība", "Kontrole", "Draudi", "Aktīvs"], "a": 2, "fb": "Uzbrucējs ir draudu avots.", "p": 1, "max": 1}, {"id": "J4", "s": 1, "t": "single", "label": "27001 pret NIST CSF", "q": "Kurš apgalvojums par ISO/IEC 27001 un NIST CSF atšķirību ir pareizs?", "o": ["Abi ir obligāti likumi visām ES organizācijām", "ISO/IEC 27001 ir standarts, pēc kura organizāciju var sertificēt, bet NIST CSF ir brīvprātīgs ietvars bez sertifikācijas", "NIST CSF ir saraksts ar biežākajām tīmekļa lietotņu ievainojamībām", "ISO/IEC 27001 attiecas tikai uz tīmekļa vietnēm"], "a": 1, "fb": "ISO/IEC 27001 satur prasības, pret kurām veic sertifikācijas auditu. NIST CSF ir brīvprātīgs ietvars.", "p": 1, "max": 1}, {"id": "I1", "s": 2, "t": "single", "label": "Kas ir ISO/IEC 27001", "q": "Kas ir ISO/IEC 27001?", "o": ["Antivīrusu programmatūras testēšanas metodika", "Starptautisks standarts ar prasībām ISMS izveidei, uzturēšanai un nepārtrauktai uzlabošanai", "ASV valdības likums par datu aizsardzību", "Programmēšanas valodu drošības vadlīnijas"], "a": 1, "fb": "Standarts nosaka prasības informācijas drošības pārvaldības sistēmai (ISMS).", "p": 1, "max": 1}, {"id": "I2", "s": 2, "t": "single", "label": "A pielikuma kontroles", "q": "Cik kontroles ir ISO/IEC 27001:2022 A pielikumā?", "o": ["14 kontroles 3 grupās", "114 kontroles 14 grupās", "93 kontroles 4 tēmās", "6 funkcijas"], "a": 2, "fb": "2022. gada versijā ir 93 kontroles 4 tēmās. 114 kontroles bija 2013. gada versijā.", "p": 1, "max": 1}, {"id": "I3", "s": 2, "t": "match", "label": "A pielikuma tēmas", "q": "Kurai A pielikuma tēmai pieder katra kontrole?", "choices": ["Organizatoriskās kontroles", "Cilvēku kontroles", "Fiziskās kontroles", "Tehnoloģiskās kontroles"], "rows": [["Ikgadēja darbinieku drošības apmācība", 1], ["Piekļuves kartes serveru telpai", 2], ["Datu šifrēšana", 3], ["Apstiprināta informācijas drošības politika", 0]], "fb": "Tēmas: organizatoriskās (37), cilvēku (8), fiziskās (14), tehnoloģiskās (34).", "p": 1, "max": 4}, {"id": "I4", "s": 2, "t": "single", "label": "PDCA: iekšējais audits", "q": "ISMS darbojas pēc PDCA cikla. Kurā posmā notiek iekšējais audits?", "o": ["Plan (Plānot)", "Do (Darīt)", "Check (Pārbaudīt)", "Act (Rīkoties)"], "a": 2, "fb": "Audits un mērījumi pārbauda, vai ISMS darbojas, tātad Check.", "p": 1, "max": 1}, {"id": "I5", "s": 2, "t": "single", "label": "Piemērojamības paziņojums", "q": "Kas ir piemērojamības paziņojums (Statement of Applicability, SoA)?", "o": ["Dokuments, kurā norāda, kuras A pielikuma kontroles organizācija piemēro, kuras ne un kāpēc", "Sertifikāts, ko izsniedz pēc audita", "Darbinieku parakstīta konfidencialitātes vienošanās", "Incidentu žurnāls"], "a": 0, "fb": "SoA sasaista riska novērtējumu ar izvēlētajām kontrolēm.", "p": 1, "max": 1}, {"id": "N1", "s": 3, "t": "single", "label": "CSF 2.0 jaunā funkcija", "q": "Cik funkciju ir NIST CSF 2.0, un kura no tām ir jauna salīdzinājumā ar 1.1 versiju?", "o": ["5 funkcijas, jaunā ir Recover", "6 funkcijas, jaunā ir Govern", "6 funkcijas, jaunā ir Detect", "10 funkcijas, jaunā ir Injection"], "a": 1, "fb": "CSF 2.0 (2024) pievienoja Govern funkciju, kas aptver stratēģiju, lomas un politikas.", "p": 1, "max": 1}, {"id": "N2", "s": 3, "t": "match", "label": "Darbības un CSF funkcijas", "q": "Kurai NIST CSF funkcijai atbilst katra darbība?", "choices": ["Govern (Pārvaldīt)", "Identify (Identificēt)", "Protect (Aizsargāt)", "Detect (Atklāt)", "Respond (Reaģēt)", "Recover (Atjaunot)"], "rows": [["Vadība apstiprina kiberdrošības stratēģiju un sadala atbildību", 0], ["Tiek sastādīts visu serveru, datoru un lietotņu saraksts", 1], ["Darbiniekiem tiek ieviesta daudzfaktoru autentifikācija", 2], ["Uzraudzības sistēma brīdina par neparastām pieslēgšanās reizēm naktī", 3], ["Inficētais dators tiek atvienots no tīkla, par incidentu ziņo Cert.lv", 4], ["Sistēmas tiek atjaunotas no rezerves kopijām", 5]], "fb": "Secība ir Govern, Identify, Protect, Detect, Respond, Recover.", "p": 1, "max": 6}, {"id": "N3", "s": 3, "t": "single", "label": "LVM atslēdz sistēmas", "q": "Pēc uzbrukuma konstatēšanas LVM atslēdza ārējās sistēmas, lai apturētu uzbrucēju. Kura CSF funkcija tā ir?", "o": ["Govern (Pārvaldīt)", "Identify (Identificēt)", "Protect (Aizsargāt)", "Detect (Atklāt)", "Respond (Reaģēt)", "Recover (Atjaunot)"], "a": 4, "fb": "Uzbrukuma ierobežošana pēc atklāšanas ir reaģēšana (Respond).", "p": 1, "max": 1}, {"id": "O1", "s": 4, "t": "single", "label": "OWASP 1. vieta", "q": "Kura kategorija ir pirmajā vietā OWASP Top 10:2025?", "o": ["A05 Injection (injekcija)", "A01 Broken Access Control (bojāta piekļuves kontrole)", "A04 Cryptographic Failures (kriptogrāfijas kļūmes)", "A03 Software Supply Chain Failures (piegādes ķēdes kļūmes)"], "a": 1, "fb": "Broken Access Control saglabā 1. vietu, un tajā tagad iekļauts arī SSRF.", "p": 1, "max": 1}, {"id": "O2", "s": 4, "t": "multi", "p": 2, "label": "OWASP jaunās kategorijas", "q": "Kuras divas kategorijas OWASP Top 10:2025 ir pilnīgi jaunas? Atzīmē abas.", "o": ["A03 Software Supply Chain Failures (piegādes ķēdes kļūmes)", "A01 Broken Access Control (bojāta piekļuves kontrole)", "A10 Mishandling of Exceptional Conditions (izņēmuma situāciju apstrāde)", "A05 Injection (injekcija)", "A07 Authentication Failures (autentifikācijas kļūmes)"], "a": [0, 2], "fb": "Jaunas ir Software Supply Chain Failures (A03) un Mishandling of Exceptional Conditions (A10).", "max": 2}, {"id": "O3", "s": 4, "t": "match", "label": "OWASP situācijas", "q": "Nosaki, kurai OWASP Top 10:2025 kategorijai atbilst katra situācija.", "choices": ["A01 Broken Access Control (bojāta piekļuves kontrole)", "A02 Security Misconfiguration (nepareiza konfigurācija)", "A03 Software Supply Chain Failures (piegādes ķēdes kļūmes)", "A04 Cryptographic Failures (kriptogrāfijas kļūmes)", "A05 Injection (injekcija)", "A06 Insecure Design (nedrošs dizains)", "A07 Authentication Failures (autentifikācijas kļūmes)", "A08 Software or Data Integrity Failures (integritātes kļūmes)", "A09 Security Logging & Alerting Failures (žurnalēšanas un brīdināšanas kļūmes)", "A10 Mishandling of Exceptional Conditions (izņēmuma situāciju apstrāde)"], "rows": [["E-klasē nomainot adresē ?id=1045 uz ?id=1046, skolēns redz cita skolēna atzīmes", 0], ["Pieteikšanās laukā ievadot ' OR '1'='1, var ienākt bez paroles", 4], ["Serverim pēc uzstādīšanas palicis lietotājs admin/admin, un kļūdu lapas rāda programmatūras versijas", 1], ["Izstrādātāji izmantoja bibliotēku, kurā uzbrucējs bija iepludinājis ļaunprātīgu kodu", 2], ["Ja maksājumu serviss nestrādā, e-veikals kļūdas gadījumā vienkārši apstiprina pasūtījumu bez samaksas", 9]], "fb": "Galvenais jautājums: kas tieši nogāja greizi? Piekļuve, ievade, iestatījumi, ārēja komponente vai kļūdu apstrāde.", "p": 1, "max": 5}, {"id": "R1m", "s": 5, "t": "matrix", "ctx": "R1. Skolas mājaslapā izmantots spraudnis, kas nav atjaunināts divus gadus. Tā ievainojamība internetā tiek aktīvi izmantota. Lapā ir tikai publiska informācija, bet uzlaušanas gadījumā tajā var parādīties svešs saturs, kas kaitēs skolas reputācijai.", "label": "R1: varbūtība un ietekme", "q": "Novērtē R1 varbūtību un ietekmi matricā.", "a": [3, 2], "fb": "Varbūtība augsta (3), jo ievainojamība tiek aktīvi izmantota. Ietekme vidēja (2), jo dati ir publiski, bet cieš reputācija.", "p": 1, "max": 2}, {"id": "R1l", "s": 5, "t": "single", "label": "R1: riska līmenis", "q": "Kāds ir R1 riska līmenis?", "o": ["Zems (1–2)", "Vidējs (3–4)", "Augsts (6–9)"], "a": 2, "fb": "3 × 2 = 6, tātad augsts risks.", "p": 1, "max": 1}, {"id": "R1t", "s": 5, "t": "single", "label": "R1: apstrāde", "q": "Kāda ir piemērotākā R1 riska apstrāde?", "o": ["Mazināt (ieviest kontroles)", "Pārnest (apdrošināšana, ārpakalpojums)", "Izvairīties (pārtraukt darbību)", "Pieņemt (un uzraudzīt)"], "a": 0, "fb": "Atjaunināt vai nomainīt spraudni ir vienkārša un efektīva kontrole.", "p": 1, "max": 1}, {"id": "R2m", "s": 5, "t": "matrix", "ctx": "R2. Visi skolotāji skolvadības sistēmā lieto vienu kopīgu paroli \"Skola2026\". Sistēmā ir 600 skolēnu personas dati un atzīmes. Paroli zina arī daži skolēni.", "label": "R2: varbūtība un ietekme", "q": "Novērtē R2 varbūtību un ietekmi matricā.", "a": [3, 3], "fb": "Paroli jau zina nepiederoši (varbūtība 3), un apdraudēti 600 skolēnu personas dati (ietekme 3).", "p": 1, "max": 2}, {"id": "R2l", "s": 5, "t": "single", "label": "R2: riska līmenis", "q": "Kāds ir R2 riska līmenis?", "o": ["Zems (1–2)", "Vidējs (3–4)", "Augsts (6–9)"], "a": 2, "fb": "3 × 3 = 9, tātad augstākais iespējamais risks.", "p": 1, "max": 1}, {"id": "R2t", "s": 5, "t": "single", "label": "R2: apstrāde", "q": "Kāda ir piemērotākā R2 riska apstrāde?", "o": ["Mazināt (ieviest kontroles)", "Pārnest (apdrošināšana, ārpakalpojums)", "Izvairīties (pārtraukt darbību)", "Pieņemt (un uzraudzīt)"], "a": 0, "fb": "Jāievieš individuāli konti, stipras paroles un MFA. Pieņemt šādu risku nav pieļaujami.", "p": 1, "max": 1}, {"id": "R2o", "s": 5, "t": "single", "label": "R2: OWASP kategorija", "q": "Kurai OWASP Top 10:2025 kategorijai visvairāk atbilst R2 problēma?", "o": ["A07 Authentication Failures (autentifikācijas kļūmes)", "A05 Injection (injekcija)", "A04 Cryptographic Failures (kriptogrāfijas kļūmes)", "A09 Security Logging & Alerting Failures (žurnalēšanas un brīdināšanas kļūmes)"], "a": 0, "fb": "Kopīga, plaši zināma parole ir autentifikācijas kļūme (A07).", "p": 1, "max": 1}, {"id": "R3m", "s": 5, "t": "matrix", "ctx": "R3. Serveru telpā nav ugunsdzēšanas sistēmas, taču ēkā 20 gadu laikā nav bijis ugunsgrēka. Serverī glabājas skolas grāmatvedība. Rezerves kopijas reizi nedēļā tiek saglabātas mākonī.", "label": "R3: varbūtība un ietekme", "q": "Novērtē R3 varbūtību un ietekmi matricā.", "a": [1, 2], "fb": "Varbūtība zema (1), jo 20 gados nav bijis ugunsgrēka. Ietekme vidēja (2), jo rezerves kopijas ir, bet var zaudēt līdz nedēļas datiem.", "p": 1, "max": 2}, {"id": "R3l", "s": 5, "t": "single", "label": "R3: riska līmenis", "q": "Kāds ir R3 riska līmenis?", "o": ["Zems (1–2)", "Vidējs (3–4)", "Augsts (6–9)"], "a": 0, "fb": "1 × 2 = 2, tātad zems risks.", "p": 1, "max": 1}, {"id": "R3t", "s": 5, "t": "single", "label": "R3: apstrāde", "q": "Kāda ir piemērotākā R3 riska apstrāde?", "o": ["Mazināt (ieviest kontroles)", "Pārnest (apdrošināšana, ārpakalpojums)", "Izvairīties (pārtraukt darbību)", "Pieņemt (un uzraudzīt)"], "a": 3, "fb": "Zemu risku parasti pieņem un uzrauga, jo rezerves kopijas jau mazina ietekmi.", "p": 1, "max": 1}, {"id": "R4m", "s": 5, "t": "matrix", "ctx": "R4. Skolas e-pasta serveri uztur viens IT skolotājs ar nepilnu slodzi. Pēdējā gadā serveris divas reizes nebija pieejams pa pusdienai, jo nebija, kas to salabo. Dati netika zaudēti, bet skolotāji nevarēja sazināties ar vecākiem. Skolai nav naudas pieņemt darbā vēl vienu IT speciālistu.", "label": "R4: varbūtība un ietekme", "q": "Novērtē R4 varbūtību un ietekmi matricā.", "a": [2, 2], "fb": "Varbūtība vidēja (2), jo kļūmes notiek dažreiz. Ietekme vidēja (2), jo darbs ir traucēts, bet dati netiek zaudēti.", "p": 1, "max": 2}, {"id": "R4l", "s": 5, "t": "single", "label": "R4: riska līmenis", "q": "Kāds ir R4 riska līmenis?", "o": ["Zems (1–2)", "Vidējs (3–4)", "Augsts (6–9)"], "a": 1, "fb": "2 × 2 = 4, tātad vidējs risks.", "p": 1, "max": 1}, {"id": "R4t", "s": 5, "t": "single", "label": "R4: apstrāde", "q": "Kāda ir piemērotākā R4 riska apstrāde?", "o": ["Mazināt (ieviest kontroles)", "Pārnest (apdrošināšana, ārpakalpojums)", "Izvairīties (pārtraukt darbību)", "Pieņemt (un uzraudzīt)"], "a": 1, "fb": "Skolai trūkst resursu pašai uzturēt serveri, tāpēc e-pastu var nodot profesionālam pakalpojuma sniedzējam ar garantētu darbspēju (risks tiek pārnests).", "p": 1, "max": 1}, {"id": "R5m", "s": 5, "t": "matrix", "ctx": "R5. Skolotājs vēlas, lai skolēni viktorīnas reģistrācijai augšupielādē savu personas kodu un ID kartes foto nezināmā bezmaksas tiešsaistes rīkā ārpus ES, kam nav privātuma politikas. Par incidentiem šajā rīkā nekas nav zināms. Tieši tādu pašu viktorīnu var izveidot arī Skolo.lv.", "label": "R5: varbūtība un ietekme", "q": "Novērtē R5 varbūtību un ietekmi matricā.", "a": [2, 3], "fb": "Varbūtība vidēja (2), jo nav zināms, kur un kā dati tiek glabāti. Ietekme augsta (3), jo tiek nodoti nepilngadīgo personas kodi un dokumentu attēli.", "p": 1, "max": 2}, {"id": "R5l", "s": 5, "t": "single", "label": "R5: riska līmenis", "q": "Kāds ir R5 riska līmenis?", "o": ["Zems (1–2)", "Vidējs (3–4)", "Augsts (6–9)"], "a": 2, "fb": "2 × 3 = 6, tātad augsts risks.", "p": 1, "max": 1}, {"id": "R5t", "s": 5, "t": "single", "label": "R5: apstrāde", "q": "Kāda ir piemērotākā R5 riska apstrāde?", "o": ["Mazināt (ieviest kontroles)", "Pārnest (apdrošināšana, ārpakalpojums)", "Izvairīties (pārtraukt darbību)", "Pieņemt (un uzraudzīt)"], "a": 2, "fb": "Šis rīks nav vajadzīgs, jo tādu pašu viktorīnu var veikt Skolo.lv. Labākais ir no riskantās darbības atteikties.", "p": 1, "max": 1}, {"id": "E1", "s": 6, "t": "open", "p": 4, "label": "Kā ietvari papildina viens otru", "q": "Izskaidro, kam paredzēts ISO/IEC 27001, NIST CSF un OWASP Top 10 un kā tie var papildināt viens otru vienā organizācijā. (4–6 teikumi)", "rub": "4 p.: pareizi raksturoti visi trīs (pārvaldības standarts ar sertifikāciju; brīvprātīgs funkciju ietvars; tīmekļa lietotņu risku saraksts izstrādātājiem) un parādīta sasaiste. 2–3 p.: divi pareizi vai nav sasaistes. 1 p.: viens pareizi.", "max": 4}, {"id": "E2", "s": 6, "t": "open", "p": 4, "label": "R2 riska mazināšana", "q": "R2 riskam (kopīga parole) piedāvā vismaz trīs konkrētus pasākumus. Paskaidro, kā pēc tiem mainītos varbūtība un ietekme un kāds būtu atlikušais risks matricā. (4–6 teikumi)", "rub": "4 p.: 3 piemēroti pasākumi (individuāli konti, MFA, paroļu politika, tiesību pārskatīšana, žurnalēšana) un pamatots jaunais V × I (piem., 1 × 3 = 3, vidējs). 2–3 p.: pasākumi bez pārvērtējuma vai mazāk par 3. 1 p.: vispārīgi.", "max": 4}, {"id": "E3", "s": 6, "t": "open", "p": 4, "label": "3×3 matricas plusi un mīnusi", "q": "Kāpēc 3×3 riska matrica ir noderīga, un kādi ir tās ierobežojumi? Nosauc vismaz vienu priekšrocību un divus ierobežojumus. (3–5 teikumi)", "rub": "4 p.: priekšrocība (vienkārša, vizuāla, palīdz prioritizēt) un 2 ierobežojumi (subjektīvs vērtējums, rupjas skalas, dažādi riski iegūst vienādu vērtību, neparāda naudas zaudējumus). 2–3 p.: 1 ierobežojums. 1 p.: tikai priekšrocība.", "max": 4}], "salt": "kib2-isms-2026", "minutes": 60};
+const LIMIT = D.minutes*60*1000;
+const app=document.getElementById('app');
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let S=null, cur=1, tick=null;
+const key=n=>'kib2:'+n.toLowerCase().replace(/\s+/g,' ');
+function save(){try{localStorage.setItem(key(S.name),JSON.stringify(S))}catch(e){}}
+function load(n){try{const r=localStorage.getItem(key(n));return r?JSON.parse(r):null}catch(e){return null}}
+const lvl=p=>p<=2?1:p<=4?2:3;
+
+function score(it,v){
+ if(v===undefined||v===null)return 0;
+ if(it.t==='single')return +v===it.a?it.p:0;
+ if(it.t==='multi'){const sel=v||[];let g=0;sel.forEach(x=>{g+=it.a.includes(x)?1:-1});return Math.max(0,Math.min(it.p,g))}
+ if(it.t==='match')return it.rows.reduce((s,r,k)=>s+(v[k]!==undefined&&v[k]!==null&&+v[k]===r[1]?1:0),0);
+ if(it.t==='matrix')return (v[0]===it.a[0]?1:0)+(v[1]===it.a[1]?1:0);
+ return 0;
+}
+function answered(it){const v=S.ans[it.id];
+ if(v===undefined||v===null)return false;
+ if(it.t==='multi')return v.length>0;
+ if(it.t==='match')return it.rows.every((_,k)=>v[k]!==undefined&&v[k]!==null&&v[k]!=='');
+ if(it.t==='matrix')return v[0]&&v[1];
+ if(it.t==='open')return v.trim().length>=20;
+ return true}
+function secState(s){const its=D.items.filter(i=>i.s===s);const n=its.filter(answered).length;return n===0?'':n===its.length?'full':'part'}
+
+function login(){
+ app.innerHTML=`<div class="login"><div class="mark" aria-hidden="true"><span>ISO</span><span>NIST</span><span>OWASP</span><span>3×3</span></div>
+ <h1>Pārbaudes darbs</h1><p class="muted">Drošības ietvari un riska vērtēšana. Darbam ir ${D.minutes} minūtes, un taimeris sāksies, tiklīdz ienāksi.</p>
+ <div class="panel"><label class="f" for="fn" style="margin-top:0">Vārds</label><input id="fn" type="text" autocomplete="given-name">
+ <label class="f" for="ln">Uzvārds</label><input id="ln" type="text" autocomplete="family-name">
+ <label class="f" for="pw">Parole</label><input id="pw" type="password">
+ <div class="row"><button class="btn" id="go">Sākt darbu</button></div><div class="err" id="er"></div></div>
+ <p class="small muted">Atbildes saglabājas automātiski šajā ierīcē. Ja lapa aizveras, ienāc ar to pašu vārdu, un vari turpināt.</p></div>`;
+ const go=()=>{const f=fn.value.trim(),l=ln.value.trim(),p=pw.value.trim();
+  if(f.length<2||l.length<2){er.textContent='Ieraksti savu vārdu un uzvārdu.';return}
+  if(p!==PASSWORD){er.textContent='Parole nav pareiza. Pārbaudi lielos burtus.';return}
+  const name=f+' '+l;S=load(name)||{name,ans:{},t0:Date.now()};save();
+  if(S.t1)return finish();cur=1;exam()};
+ document.getElementById('go').onclick=go;pw.onkeydown=e=>{if(e.key==='Enter')go()};
+}
+
+function left(){return Math.max(0,LIMIT-(Date.now()-S.t0))}
+function fmt(ms){const s=Math.ceil(ms/1000);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function runTimer(){clearInterval(tick);const el=document.getElementById('tm');
+ const f=()=>{const l=left();if(!el.isConnected){clearInterval(tick);return}el.textContent=fmt(l);el.classList.toggle('warn',l<=5*60*1000);
+  if(l<=0){clearInterval(tick);S.t1=Date.now();S.auto=true;save();finish()}};f();tick=setInterval(f,1000)}
+
+function qHTML(it,n){
+ const v=S.ans[it.id];let h=`<div class="q" data-id="${it.id}"><div class="qh"><p>${n}. ${esc(it.q)}</p><span class="tag">${it.max} p.</span></div>`;
+ if(it.ctx)h=`<div class="q" data-id="${it.id}"><div class="ctx">${esc(it.ctx)}</div><div class="qh"><p>${n}. ${esc(it.q)}</p><span class="tag">${it.max} p.</span></div>`;
+ if(it.t==='single')h+=it.o.map((o,j)=>`<label class="opt"><input type="radio" name="${it.id}" value="${j}" ${v===j?'checked':''}><span>${esc(o)}</span></label>`).join('');
+ if(it.t==='multi')h+=it.o.map((o,j)=>`<label class="opt"><input type="checkbox" name="${it.id}" value="${j}" ${(v||[]).includes(j)?'checked':''}><span>${esc(o)}</span></label>`).join('')+`<p class="small muted" style="margin:6px 0 0">Par katru nepareizu atzīmi tiek atņemts punkts.</p>`;
+ if(it.t==='match')h+=it.rows.map((r,k)=>`<div class="mrow"><span>${esc(r[0])}</span><select data-k="${k}" aria-label="${esc(r[0])}"><option value="">Izvēlies…</option>${it.choices.map((c,j)=>`<option value="${j}" ${v&&v[k]===j?'selected':''}>${esc(c)}</option>`).join('')}</select></div>`).join('');
+ if(it.t==='matrix'){const sel=v||[0,0];h+=`<div class="mx"><span class="yl">Varbūtība</span><div class="grid">`;
+  for(const V of [3,2,1]){h+=`<span class="h">${['','1 zema','2 vidēja','3 augsta'][V]}</span>`;for(const I of [1,2,3])h+=`<button class="cell l${lvl(V*I)}" data-v="${V}" data-i="${I}" aria-pressed="${sel[0]===V&&sel[1]===I}" aria-label="Varbūtība ${V}, ietekme ${I}">${V*I}</button>`}
+  h+=`<span></span>${[1,2,3].map(I=>`<span class="h">${['','1 zema','2 vidēja','3 augsta'][I]}</span>`).join('')}</div><span></span><span class="xl">Ietekme</span></div>
+  <p class="small muted" style="margin:8px 0 0">${sel[0]?`Tava izvēle: varbūtība ${sel[0]}, ietekme ${sel[1]}`:'Noklikšķini uz šūnas.'}</p>`}
+ if(it.t==='open')h+=`<textarea maxlength="1200" aria-label="Atbilde">${esc(v||'')}</textarea><div class="cnt"><span>${(v||'').length}</span> / 1200</div>`;
+ return h+'</div>';
+}
+function exam(){
+ const sec=D.sections.find(s=>s.id===cur),its=D.items.filter(i=>i.s===cur);
+ const first=D.items.findIndex(i=>i.s===cur);
+ app.innerHTML=`<div class="bar"><div class="row"><span class="small"><b>${esc(S.name)}</b></span><span class="timer" id="tm" aria-live="off"></span></div>
+  <nav class="tabs">${D.sections.map(s=>`<button class="tab" data-s="${s.id}" aria-current="${s.id===cur}"><span class="d ${secState(s.id)}"></span>${s.id}. ${s.title}</button>`).join('')}</nav></div>
+ <h2>${sec.id}. ${sec.title}</h2><p class="muted">${sec.sub}. Ieteicamais laiks: ${sec.min} min. Šajā daļā ${its.reduce((a,i)=>a+i.max,0)} punkti.</p>
+ ${cur===5?`<div class="panel small"><p><b>Kā vērtēt:</b> riska līmenis = varbūtība × ietekme. 1–2 ir zems, 3–4 vidējs, 6–9 augsts risks.</p>
+ <p style="margin:0 0 6px"><b>Varbūtība.</b> 1 zema: maz ticams, gadiem nav noticis. 2 vidēja: var notikt, reizēm ir noticis vai nav zināms. 3 augsta: notiek bieži, vai draudi jau ir aktīvi.</p>
+ <p style="margin:0"><b>Ietekme.</b> 1 zema: neliela neērtība, personas dati nav skarti. 2 vidēja: traucēts darbs, cieš reputācija vai zūd neliela daļa datu. 3 augsta: skarti daudzu cilvēku personas dati, nopietns kaitējums vai darbs apstājas.</p></div>`:''}
+ ${its.map((it,k)=>qHTML(it,first+k+1)).join('')}
+ <div class="nav"><button class="btn ghost" id="prev" ${cur===1?'disabled':''}>← Iepriekšējā</button>
+ ${cur<D.sections.length?`<button class="btn" id="next">Nākamā daļa →</button>`:`<button class="btn" id="end">Iesniegt darbu</button>`}</div>
+ <p class="save" style="margin-top:12px">Atbildes saglabātas šajā ierīcē.</p>`;
+ runTimer();
+ app.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{cur=+b.dataset.s;exam()});
+ const upTabs=()=>app.querySelectorAll('.tab').forEach(b=>{b.querySelector('.d').className='d '+secState(+b.dataset.s)});
+ app.querySelectorAll('.q').forEach(q=>{const id=q.dataset.id,it=D.items.find(i=>i.id===id);
+  q.querySelectorAll('input[type=radio]').forEach(r=>r.onchange=()=>{S.ans[id]=+r.value;save();upTabs()});
+  q.querySelectorAll('input[type=checkbox]').forEach(c=>c.onchange=()=>{S.ans[id]=[...q.querySelectorAll('input:checked')].map(x=>+x.value);save();upTabs()});
+  q.querySelectorAll('select').forEach(s=>s.onchange=()=>{const a=S.ans[id]||[];a[+s.dataset.k]=s.value===''?null:+s.value;S.ans[id]=a;save();upTabs()});
+  q.querySelectorAll('.cell').forEach(c=>c.onclick=()=>{S.ans[id]=[+c.dataset.v,+c.dataset.i];save();const y=window.scrollY;exam.rebind=true;exam();window.scrollTo(0,y)});
+  const ta=q.querySelector('textarea');if(ta)ta.oninput=()=>{S.ans[id]=ta.value;q.querySelector('.cnt span').textContent=ta.value.length;save();upTabs()};
+ });
+ prev.onclick=()=>{cur--;exam()};
+ const nx=document.getElementById('next');if(nx)nx.onclick=()=>{cur++;exam()};
+ const en=document.getElementById('end');if(en)en.onclick=()=>{
+  const miss=D.items.filter(i=>!answered(i));
+  const msg=miss.length?`Tev ir ${miss.length} neatbildēti vai nepilnīgi uzdevumi. Pēc iesniegšanas atbildes vairs nevarēs mainīt. Iesniegt tik un tā?`:'Pēc iesniegšanas atbildes vairs nevarēs mainīt. Iesniegt?';
+  if(!confirm(msg))return;S.t1=Date.now();save();finish()};
+ if(!exam.rebind)window.scrollTo(0,0);exam.rebind=false;
+}
+
+function b64u(s){const b=new TextEncoder().encode(s);let x='';b.forEach(c=>x+=String.fromCharCode(c));return btoa(x).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function fnv(s){let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return h.toString(16).padStart(8,'0')}
+function finish(){
+ clearInterval(tick);
+ const p=b64u(JSON.stringify({v:2,n:S.name,t0:S.t0,t1:S.t1,auto:!!S.auto,a:S.ans}));
+ const code='KIB2-'+p+'.'+fnv(p+D.salt);
+ const auto=D.items.filter(i=>i.t!=='open'),mx=auto.reduce((a,i)=>a+i.max,0),sc=auto.reduce((a,i)=>a+score(i,S.ans[i.id]),0);
+ const mins=Math.round((S.t1-S.t0)/60000);
+ app.innerHTML=`<div class="mark" aria-hidden="true"><span>ISO</span><span>NIST</span><span>OWASP</span><span>3×3</span></div>
+ <h2>Darbs iesniegts</h2><p class="muted">${S.auto?'Laiks beidzās, tāpēc darbs tika iesniegts automātiski. ':''}Pavadītais laiks: ${mins} min.</p>
+ <div class="panel"><p class="muted" style="margin:0">Automātiski vērtētie punkti</p><div class="big">${sc} / ${mx}</div>
+ <p class="small muted">Vēl ${D.items.filter(i=>i.t==='open').reduce((a,i)=>a+i.max,0)} punktus par skaidrojumiem piešķirs skolotājs. Pareizās atbildes pārrunāsiet stundā.</p></div>
+ <div class="panel"><h3>Tavs rezultātu kods</h3><p class="small muted">Nokopē visu kodu un iesniedz to Skolo.lv uzdevumā. Kodu nedrīkst mainīt, citādi skolotājs to nevarēs pieņemt.</p>
+ <textarea class="code" id="cd" readonly>${code}</textarea>
+ <div class="row"><button class="btn" id="cp">Kopēt kodu</button><span class="small muted" id="cpm"></span></div></div>`;
+ cd.onfocus=()=>cd.select();
+ cp.onclick=async()=>{try{await navigator.clipboard.writeText(code);cpm.textContent='Nokopēts.'}catch(e){cd.focus();cd.select();cpm.textContent='Kods iezīmēts. Nospied Ctrl+C vai turi un izvēlies "Kopēt".'}};
+ window.scrollTo(0,0);
+}
+login();
+</script>
+</body>
+</html>
